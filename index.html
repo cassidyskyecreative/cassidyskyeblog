@@ -163,6 +163,11 @@ nav a.cur{background:var(--sand)}
   <div class="gearbox"><h2>The full list</h2><p>Tap anything to shop it, or scroll down for more about each one.</p><ul class="gear" id="cam-quick"></ul></div>
   <div id="cam-list"></div>
 </div>
+<div class="pack"><div class="wrap">
+  <h2>Also in my bag</h2>
+  <p>The extras that keep everything running.</p>
+  <ul id="cam-extra"></ul>
+</div></div>
 </section>
 
 <section class="view" id="v-about">
@@ -245,7 +250,7 @@ nav a.cur{background:var(--sand)}
 <style>.legal{max-width:720px;padding:56px 20px}.legal h1{font-size:44px;margin-bottom:20px}</style>
 <div class="wrap legal">
   <h1>Disclosure</h1>
-  <p>Some links on this site are affiliate links, including links to Expedia, Airbnb, Amazon, ShopMy, REI, Woolly, Simbye, LUGGEX and An Action A Day. If you book or buy through one of them, I may earn a small commission at no extra cost to you.</p>
+  <p>Some links on this site are affiliate links, including links to Expedia, Airbnb, Amazon, ShopMy, Best Buy, B&amp;H, Peak Design, REI, Woolly, Simbye, LUGGEX and An Action A Day. If you book or buy through one of them, I may earn a small commission at no extra cost to you.</p>
   <p>Some stays were hosted or part of a paid or gifted partnership with the property. Those stays are labelled "hosted" or "partnership" wherever they appear.</p>
   <p>As an Amazon Associate I earn from qualifying purchases.</p>
 </div>
@@ -308,28 +313,38 @@ document.getElementById('shop-list').innerHTML=pack.map(p=>`<article class="stay
 document.getElementById('shop-jump').innerHTML=pack.map(p=>`<a href="#shop" data-j="shop-${p.id}">${esc(p.t)}</a>`).join('');
 document.querySelectorAll('.packlist').forEach(u=>u.innerHTML=pack.map(p=>`<li><b>${esc(p.t)}</b>${esc(p.d)}<br>${p.link?`<a href="${esc(p.link)}" rel="sponsored noopener">Shop on ${esc(p.via)}</a>`:`<span style="color:var(--soft);font-size:14px">${esc(p.via)} link coming soon</span>`}</li>`).join(''));
 const amz='https://www.amazon.com/shop/cassskye';
-// Put Cassidy's Amazon Associates ID here (looks like name-20) and every product links straight to Amazon with her credit.
-const amzTag='';
-// url: a product's own affiliate link, if she has one, wins over everything else.
+// shops: [button label, affiliate link]. Items without one use her Amazon storefront.
 const gear=[
- {id:'r5',l:'Main camera',t:'Canon EOS R5',q:'Canon EOS R5 camera body',d:"A full-frame mirrorless camera, and my main one for photos. It shoots 45 megapixels, so there's lots of room to crop, and it does 8K video too.",good:'Travel, landscapes and portraits',alt:'Cassidy beside an alpine lake below a rocky peak'},
- {id:'24-105',l:'Everyday lens',t:'Canon 24-105mm lens',q:'Canon RF 24-105mm lens',d:"The do-it-all lens. It goes from wide enough for a cabin or a big view to close enough for a portrait, without swapping lenses.",good:'Hotels, cabins, outfits and everyday travel',alt:'Cassidy in a daffodil field at sunrise'},
+ {id:'r5',l:'Main camera',t:'Canon EOS R5',shops:[['Shop the R5 at Best Buy','https://go.shopmy.us/p-125414301'],['See the newer Mark II','https://go.shopmy.us/p-125414315']],d:"A full-frame mirrorless camera, and my main one for photos. It shoots 45 megapixels, so there's lots of room to crop, and it does 8K video too.",good:'Travel, landscapes and portraits',alt:'Cassidy beside an alpine lake below a rocky peak'},
+ {id:'24-105',l:'Everyday lens',t:'Canon RF 24-105mm f/4 L lens',shops:[['Shop at Best Buy','https://go.shopmy.us/p-125414473']],d:"The do-it-all lens. It goes from wide enough for a cabin or a big view to close enough for a portrait, without swapping lenses.",good:'Hotels, cabins, outfits and everyday travel',alt:'Cassidy in a daffodil field at sunrise'},
  {id:'100-400',l:'Zoom lens',t:'Canon 100-400mm lens',q:'Canon RF 100-400mm lens',d:"A long zoom that pulls far-away things in close. It also makes mountains look huge behind a person.",good:'Wildlife, mountains and faraway details',alt:'Cassidy in front of the Tetons'},
- {id:'drone',l:'Drone',t:'DJI Mini 4 drone',q:'DJI Mini 4 drone',d:"A small folding drone that shoots 4K video and weighs under 249 grams, so it's easy to pack. Check the local rules before you fly, since national parks don't allow drones.",good:'Coastlines, cabins and views from above',alt:'Cassidy sitting above a river valley'},
- {id:'powershot',l:'Vlogging camera',t:'Canon Powershot',q:'Canon PowerShot vlogging camera',d:"The little one I use for vlogging. It's a compact camera, so it's quick to pull out and easy to carry all day.",good:'Day-in-my-life videos and travel vlogs',alt:'Cassidy holding tulips in the Skagit tulip fields'},
+ {id:'drone',l:'Drone',t:'DJI Mini 4K drone',shops:[['Shop at Best Buy','https://go.shopmy.us/p-125415048']],d:"A small folding drone that shoots 4K video and weighs under 249 grams, so it's easy to pack. Check the local rules before you fly, since national parks don't allow drones.",good:'Coastlines, cabins and views from above',alt:'Cassidy sitting above a river valley'},
+ {id:'powershot',l:'Vlogging camera',t:'Canon Powershot',shops:[['Shop the G7 X Mark III','https://go.shopmy.us/p-125414710'],['Shop the V1','https://go.shopmy.us/p-125414730']],d:"The little one I use for vlogging. It's a compact camera, so it's quick to pull out and easy to carry all day.",good:'Day-in-my-life videos and travel vlogs',alt:'Cassidy holding tulips in the Skagit tulip fields'},
  {id:'mic',l:'Phone mic',t:'Clip-on phone mic',q:'wireless lavalier microphone for phone',d:"A tiny mic that connects to my phone, so my voice comes through clearer than with the phone alone.",good:'Talking to camera and voiceovers on the go',alt:'Cassidy looking at the Tetons reflected in the water'},
- {id:'pd-tripod',l:'Travel tripod',t:'Peak Design Travel Tripod',q:'Peak Design Travel Tripod',d:"A full-height tripod that folds down slim, about as big around as a water bottle, so it fits in a carry-on or the side of a backpack.",good:'Solo travel photos, sunrise and low light',alt:'Cassidy on train tracks surrounded by fall leaves'},
- {id:'amz-tripod',l:'Budget tripod',t:'Amazon tripod',q:'lightweight camera and phone tripod',d:"My more affordable tripod from Amazon. A good place to start if you want to get in your own photos without spending a lot.",good:'Beginners and phone photos',alt:'Cassidy at a coastal overlook on the Olympic Peninsula'},
- {id:'clip',l:'Backpack clip',t:'Peak Design Capture Clip',q:'Peak Design Capture camera clip',d:"It clamps onto your backpack strap and holds your camera there, so your hands are free and it's ready when you want it.",good:'Hiking and snowy trail days',alt:'Cassidy with her camera clipped to her backpack strap in front of snowy Mount Rainier'},
+ {id:'pd-tripod',l:'Travel tripod',t:'Peak Design Travel Tripod',shops:[['Shop at REI','https://go.shopmy.us/p-125415563']],d:"A full-height tripod that folds down slim, about as big around as a water bottle, so it fits in a carry-on or the side of a backpack.",good:'Solo travel photos, sunrise and low light',alt:'Cassidy on train tracks surrounded by fall leaves'},
+ {id:'amz-tripod',l:'Phone tripod',t:'Ulanzi MT-84 mini tripod',shops:[['Shop at B&H','https://go.shopmy.us/p-125415462']],d:"A little magnetic tripod and selfie stick for your phone, with a wireless remote. A good place to start if you want to get in your own photos without spending a lot.",good:'Beginners and phone photos',alt:'Cassidy at a coastal overlook on the Olympic Peninsula'},
+ {id:'clip',l:'Backpack clip',t:'Peak Design Capture Clip',shops:[['Shop at REI','https://go.shopmy.us/p-125415238']],d:"It clamps onto your backpack strap and holds your camera there, so your hands are free and it's ready when you want it.",good:'Hiking and snowy trail days',alt:'Cassidy with her camera clipped to her backpack strap in front of snowy Mount Rainier'},
  {id:'shell',l:'Camera cover',t:'Peak Design Shell',q:'Peak Design Shell camera cover',d:"A stretchy, form-fitting cover that protects my camera when it's stored in my bag. It helps keep out rain, snow and dust, and it works with the Capture Clip too.",good:'Rainy PNW days and tossing your camera in a bag',alt:'Cassidy sitting at a coastal overlook in winter'},
- {id:'osprey',l:'Backpack',t:'Osprey backpacking backpack',q:'Osprey backpacking backpack women',d:"My backpacking pack, and it carries my camera gear too. One bag for layers, snacks and everything on this list I need that day.",good:'Backpacking trips and long hikes with a camera',alt:'Cassidy looking out over the mountains at sunset'},
+ {id:'osprey',l:'Backpack',t:'Osprey Kyte 48 backpack',shops:[['Shop at REI','https://go.shopmy.us/p-125415311']],d:"My backpacking pack, and it carries my camera gear too. One bag for layers, snacks and everything on this list I need that day. This one is a women's fit.",good:'Backpacking trips and long hikes with a camera',alt:'Cassidy looking out over the mountains at sunset'},
 ];
-const gl=p=>p.url||(amzTag?`https://www.amazon.com/s?k=${encodeURIComponent(p.q)}&tag=${amzTag}`:amz);
-document.getElementById('cam-quick').innerHTML=gear.map(p=>`<li><span>${esc(p.l)}</span><a href="${esc(gl(p))}" rel="sponsored noopener">${esc(p.t)}</a></li>`).join('');
+const extra=[
+ ['360 camera','Insta360 X6','Shoots everything around you in 8K, so you can pick your angle later.','125414842'],
+ ['City camera bag','Peak Design Everyday Backpack Zip','A clean, simple backpack with dividers for camera gear.','125415135'],
+ ['Hiking daypack','Peak Design Outdoor Backpack 18L','A smaller pack for day hikes.','125415158'],
+ ['Studio tripod','Manfrotto 190 tripod legs','Sturdy aluminum legs for when I want something solid. The head is sold separately.','125415604'],
+ ['Spare battery','Canon LP-E6P battery','An extra battery for long shoot days.','125415711'],
+ ['Hard drive','LaCie Rugged 5TB','A tough little drive for backing up photos and video on the road.','125415808'],
+ ['Editing laptop','MacBook Pro 16-inch','A big screen for editing photos and video.','125415979'],
+ ['Memory card','Lexar Silver Plus 256GB microSD','Handy for drones and action cameras.','125416202'],
+];
+const pin=id=>'https://go.shopmy.us/p-'+id;
+const shops=p=>p.shops||[['Shop my Amazon',amz]];
+document.getElementById('cam-quick').innerHTML=[...gear.map(p=>[p.l,p.t,shops(p)[0][1]]),...extra.map(e=>[e[0],e[1],pin(e[3])])].map(([l,t,u])=>`<li><span>${esc(l)}</span><a href="${esc(u)}" rel="sponsored noopener">${esc(t)}</a></li>`).join('');
 document.getElementById('cam-list').innerHTML=gear.map(p=>`<article class="stay" id="cam-${p.id}">
  <div class="pic"><img src="img/cam-${p.id}.jpg?v=3" alt="${esc(p.alt)}" loading="lazy" width="960" height="1200"></div>
  <div><span class="kicker">${esc(p.l)}</span><h2>${esc(p.t)}</h2><p>${esc(p.d)}</p><p class="meta"><b>Great for:</b> ${esc(p.good)}</p>
- <div class="acts">${b(gl(p),'Shop on Amazon')}</div></div></article>`).join('');
+ <div class="acts">${shops(p).map(([l,u])=>b(u,l)).join('')}</div></div></article>`).join('');
+document.getElementById('cam-extra').innerHTML=extra.map(([l,t,d,id])=>`<li><b>${esc(t)}</b>${esc(d)}<br><a href="${pin(id)}" rel="sponsored noopener">Shop now</a></li>`).join('');
 const views=['home','shop','camera-bag','top-stays-2026','about','work-with-me','disclosure'];
 let pending=null;
 function show(){
