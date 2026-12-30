@@ -145,10 +145,30 @@ nav a.cur{background:var(--sand)}
 .shop .wrap>p{font-size:18px;max-width:36em;margin:0}
 .shop li{padding:22px 24px}
 .shop li b{font-size:18px}
+.brand{background:var(--bg);border-radius:6px;padding:24px;margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:center}
+.brand h2{font-size:clamp(28px,3.4vw,38px);margin:6px 0 12px}
+.brand p{margin:0 0 20px}
+.brand .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.brand .trio img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.pack .brand a.btn{color:#fff;font-size:15px}
+@media(max-width:760px){.brand{grid-template-columns:1fr;padding:18px}.brand .trio{order:-1}}
 </style>
 <div class="pack shop"><div class="wrap">
   <h1>Shop my travel essentials</h1>
   <p>Travel finds, cozy layers and discount codes, all in one place. These are affiliate links, so I may earn a small commission at no extra cost to you. <a href="#disclosure" style="color:inherit;font-weight:400;font-size:inherit">Full disclosure</a></p>
+  <div class="brand">
+    <div>
+      <span class="kicker">What I'm wearing</span>
+      <h2>An Action A Day</h2>
+      <p>These are the pants I wore to Wallace Falls in the rain. A relaxed, wide-leg fit that works on the trail and for coffee after.</p>
+      <a class="btn" href="https://www.anactionad.com/collections/pants" rel="sponsored noopener">Shop their pants</a>
+    </div>
+    <div class="trio">
+      <img src="img/aaad-1.jpg" alt="Cassidy in An Action A Day pants smiling by Wallace Falls" loading="lazy" width="720" height="900">
+      <img src="img/aaad-2.jpg" alt="Cassidy looking out at Wallace Falls in An Action A Day pants" loading="lazy" width="720" height="900">
+      <img src="img/aaad-3.jpg" alt="Cassidy standing at the Wallace Falls overlook in An Action A Day pants" loading="lazy" width="720" height="900">
+    </div>
+  </div>
   <ul class="packlist"></ul>
 </div></div>
 </section>
@@ -233,7 +253,7 @@ nav a.cur{background:var(--sand)}
 <style>.legal{max-width:720px;padding:56px 20px}.legal h1{font-size:44px;margin-bottom:20px}</style>
 <div class="wrap legal">
   <h1>Disclosure</h1>
-  <p>Some links on this site are affiliate links, including links to Expedia, Airbnb, Amazon, ShopMy, REI, Woolly and Simbye. If you book or buy through one of them, I may earn a small commission at no extra cost to you.</p>
+  <p>Some links on this site are affiliate links, including links to Expedia, Airbnb, Amazon, ShopMy, REI, Woolly, Simbye and An Action A Day. If you book or buy through one of them, I may earn a small commission at no extra cost to you.</p>
   <p>Some stays were hosted or part of a paid or gifted partnership with the property. Those stays are labelled "hosted" or "partnership" wherever they appear.</p>
   <p>As an Amazon Associate I earn from qualifying purchases.</p>
 </div>
