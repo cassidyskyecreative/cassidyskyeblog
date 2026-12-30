@@ -129,8 +129,8 @@ nav a.cur{background:var(--sand)}
   <div id="stays"></div>
 </div>
 <div class="pack"><div class="wrap">
-  <h2>What I pack for a hotel stay</h2>
-  <p>The little things that make every stay better. Links go to my shops.</p>
+  <h2>My travel essentials</h2>
+  <p>The little things that make every stay better. These are affiliate links, so I may earn a small commission if you buy.</p>
   <ul id="pack"></ul>
 </div></div>
 </section>
@@ -216,7 +216,7 @@ nav a.cur{background:var(--sand)}
 <style>.legal{max-width:720px;padding:56px 20px}.legal h1{font-size:44px;margin-bottom:20px}</style>
 <div class="wrap legal">
   <h1>Disclosure</h1>
-  <p>Some links on this site are affiliate links, including links to Expedia, Airbnb, Amazon, ShopMy and REI. If you book or buy through one of them, I may earn a small commission at no extra cost to you.</p>
+  <p>Some links on this site are affiliate links, including links to Expedia, Airbnb, Amazon, ShopMy, REI, Woolly and Simbye. If you book or buy through one of them, I may earn a small commission at no extra cost to you.</p>
   <p>Some stays were hosted or part of a paid or gifted partnership with the property. Those stays are labelled "hosted" or "partnership" wherever they appear.</p>
   <p>As an Amazon Associate I earn from qualifying purchases.</p>
 </div>
@@ -256,6 +256,8 @@ const stays=[
 const pack=[
  {t:'My travel style',d:'Swimsuits, cozy layers and everything I pack.',link:'https://shopmy.us/shop/cassidyskyex',via:'ShopMy'},
  {t:'Amazon travel favorites',d:'The little things that make every stay easier.',link:'https://www.amazon.com/shop/cassskye',via:'Amazon'},
+ {t:'Merino basics',d:'Cozy merino layers, tees and underwear from Woolly.',link:'https://endlss.io/sl/woolly-clothing/cassidyskyex',via:'Woolly'},
+ {t:'Travel eSIM',d:'Phone data in 190+ countries. Use code CASSIDY15 for 15% off.',link:'https://www.simbye.com/',via:'Simbye'},
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(link,label)=>link?`<a class="btn" href="${esc(link)}" rel="sponsored noopener">${esc(label)}</a>`:`<span class="btn" aria-disabled="true">Link coming soon</span>`;
