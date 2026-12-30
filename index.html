@@ -106,6 +106,7 @@ nav a.cur{background:var(--sand)}
 .jump a{flex:none;font-size:14px;text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px}
 .stay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;padding:56px 0;border-bottom:1px solid var(--line)}
 .stay:nth-child(even) .pic{order:2}
+.gear{list-style:none;margin:18px 0 22px;padding:0}.gear li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line,rgba(128,128,128,.25))}.gear span{color:var(--soft);font-size:15px}.gear b,.gear a{font-weight:600;text-align:right}
 .stay{scroll-margin-top:64px}
 .stay img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
 .stay .n{font-family:"Playfair Display",serif;font-size:56px;color:var(--coral);line-height:1}
@@ -270,6 +271,9 @@ const stays=[
 // Shop items: photo is img/shop-<id>.jpg. Leave link '' until there is one.
 const pack=[
  {id:'aaad',k:"What I'm wearing",t:'An Action A Day',m:'Pants',d:'The pants I wore to Wallace Falls in the rain. A relaxed, wide-leg fit that works on the trail and for coffee after. Get 10% off when you shop through my link.',link:'https://www.anactionad.com/cassidywarness',via:'An Action A Day',btn:'Shop with 10% off',alt:'Cassidy wearing An Action A Day pants at Wallace Falls'},
+ {id:'camera',k:'My gear',t:"What's in my camera bag",m:'Cameras, lenses and tripods',d:"Everything I shoot with, from big mountain mornings to quick vlogs on the go.",
+  items:[['Main camera','Canon EOS R5',''],['Everyday lens','Canon 24-105mm',''],['Zoom lens','Canon 100-400mm',''],['Vlogging camera','Canon PowerShot',''],['Drone','DJI Mini 4',''],['Travel tripod','Peak Design Travel Tripod',''],['Budget tripod','My Amazon tripod',''],['Backpack clip','Peak Design Capture Clip',''],['Phone mic','Clip-on mic that connects to my phone','']],
+  link:'https://www.amazon.com/shop/cassskye',via:'Amazon',btn:'Shop my Amazon',alt:'An alpine lake, fall color and mountain views from Cassidy\'s travels'},
  {id:'style',k:'My closet',t:'My travel style',m:'Outfits',d:'Flower field outfits, cozy layers and everything I pack.',link:'https://shopmy.us/shop/cassidyskyex',via:'ShopMy',btn:'Shop my style',alt:'Cassidy in the Skagit tulip and daffodil fields, a wildflower meadow and the mountains at sunset'},
  {id:'amazon',k:'Little things',t:'Amazon travel favorites',m:'Travel gear',d:'The little things that make every stay easier.',link:'https://www.amazon.com/shop/cassskye',via:'Amazon',btn:'Shop my Amazon',alt:'Cassidy at the Espresso Chalet in Index, on a river overlook, in the Tetons and by an alpine lake'},
  {id:'merino',k:'Cozy layers',t:'Merino basics',m:'Woolly',d:'Merino layers, tees and underwear from Woolly, for cold mornings, long hikes and nights by the fire.',link:'https://endlss.io/sl/woolly-clothing/cassidyskyex',via:'Woolly',btn:'Shop Woolly',alt:'Cassidy on the Olympic Peninsula coast, on fall train tracks and in the Tetons'},
@@ -289,7 +293,7 @@ document.getElementById('shop-list').innerHTML=pack.map(p=>`<article class="stay
  <div class="pic"><img src="img/shop-${p.id}.jpg?v=2" alt="${esc(p.alt)}" loading="lazy" width="960" height="1200"></div>
  <div><span class="kicker">${esc(p.k)}</span><h2>${esc(p.t)}</h2>
  <p class="meta">${esc(p.m)}${p.code?`<span class="tag">Code ${esc(p.code)}</span>`:''}</p>
- <p>${esc(p.d)}</p><div class="acts">${b(p.link,p.btn)}</div></div></article>`).join('');
+ <p>${esc(p.d)}</p>${p.items?`<ul class="gear">${p.items.map(([l,n,u])=>`<li><span>${esc(l)}</span>${u?`<a href="${esc(u)}" rel="sponsored noopener">${esc(n)}</a>`:`<b>${esc(n)}</b>`}</li>`).join('')}</ul>`:''}<div class="acts">${b(p.link,p.btn)}</div></div></article>`).join('');
 document.getElementById('shop-jump').innerHTML=pack.map(p=>`<a href="#shop" data-j="shop-${p.id}">${esc(p.t)}</a>`).join('');
 document.querySelectorAll('.packlist').forEach(u=>u.innerHTML=pack.map(p=>`<li><b>${esc(p.t)}</b>${esc(p.d)}<br>${p.link?`<a href="${esc(p.link)}" rel="sponsored noopener">Shop on ${esc(p.via)}</a>`:`<span style="color:var(--soft);font-size:14px">${esc(p.via)} link coming soon</span>`}</li>`).join(''));
 const views=['home','shop','top-stays-2026','about','work-with-me','disclosure'];
