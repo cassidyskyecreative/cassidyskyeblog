@@ -245,7 +245,7 @@ nav a.cur{background:var(--sand)}
 <style>.legal{max-width:720px;padding:56px 20px}.legal h1{font-size:44px;margin-bottom:20px}</style>
 <div class="wrap legal">
   <h1>Disclosure</h1>
-  <p>Some links on this site are affiliate links, including links to Expedia, Airbnb, Amazon, ShopMy, REI, Woolly, Simbye and An Action A Day. If you book or buy through one of them, I may earn a small commission at no extra cost to you.</p>
+  <p>Some links on this site are affiliate links, including links to Expedia, Airbnb, Amazon, ShopMy, REI, Woolly, Simbye, LUGGEX and An Action A Day. If you book or buy through one of them, I may earn a small commission at no extra cost to you.</p>
   <p>Some stays were hosted or part of a paid or gifted partnership with the property. Those stays are labelled "hosted" or "partnership" wherever they appear.</p>
   <p>As an Amazon Associate I earn from qualifying purchases.</p>
 </div>
@@ -284,6 +284,7 @@ const stays=[
 // Shop items: photo is img/shop-<id>.jpg. Leave link '' until there is one.
 const pack=[
  {id:'aaad',k:"What I'm wearing",t:'An Action A Day',m:'Pants',d:'The pants I wore to Wallace Falls in the rain. A relaxed, wide-leg fit that works on the trail and for coffee after. Get 10% off when you shop through my link.',link:'https://www.anactionad.com/cassidywarness',via:'An Action A Day',btn:'Shop with 10% off',alt:'Cassidy wearing An Action A Day pants at Wallace Falls'},
+ {id:'luggex',k:'My luggage',t:'LUGGEX luggage set',m:'ZX Family Set in silver, gifted',code:'CASSIDY',d:'My silver three-piece set: a 20" carry-on plus 24" and 28" checked bags. No zippers, just an aluminum frame with TSA locks. Use code CASSIDY for $20 off the set.',link:'https://www.luggex.com/discount/CASSIDY?redirect=/products/zx-family-set-3-piece-zipperless-aluminum-frame-luggage-20-24-28-4-81',via:'LUGGEX',btn:'Shop LUGGEX',alt:'Alpine lake, fall color and mountain views from Cassidy\'s travels'},
  {id:'style',k:'My closet',t:'My travel style',m:'Outfits',d:'Flower field outfits, cozy layers and everything I pack.',link:'https://shopmy.us/shop/cassidyskyex',via:'ShopMy',btn:'Shop my style',alt:'Cassidy in the Skagit tulip and daffodil fields, a wildflower meadow and the mountains at sunset'},
  {id:'amazon',k:'Little things',t:'Amazon travel favorites',m:'Travel gear',d:'The little things that make every stay easier.',link:'https://www.amazon.com/shop/cassskye',via:'Amazon',btn:'Shop my Amazon',alt:'Cassidy at the Espresso Chalet in Index, on a river overlook, in the Tetons and by an alpine lake'},
  {id:'merino',k:'Cozy layers',t:'Merino basics',m:'Woolly',d:'Merino layers, tees and underwear from Woolly, for cold mornings, long hikes and nights by the fire.',link:'https://endlss.io/sl/woolly-clothing/cassidyskyex',via:'Woolly',btn:'Shop Woolly',alt:'Cassidy on the Olympic Peninsula coast, on fall train tracks and in the Tetons'},
@@ -320,6 +321,8 @@ const gear=[
  {id:'pd-tripod',l:'Travel tripod',t:'Peak Design Travel Tripod',q:'Peak Design Travel Tripod',d:"A full-height tripod that folds down slim, about as big around as a water bottle, so it fits in a carry-on or the side of a backpack.",good:'Solo travel photos, sunrise and low light',alt:'Cassidy on train tracks surrounded by fall leaves'},
  {id:'amz-tripod',l:'Budget tripod',t:'Amazon tripod',q:'lightweight camera and phone tripod',d:"My more affordable tripod from Amazon. A good place to start if you want to get in your own photos without spending a lot.",good:'Beginners and phone photos',alt:'Cassidy at a coastal overlook on the Olympic Peninsula'},
  {id:'clip',l:'Backpack clip',t:'Peak Design Capture Clip',q:'Peak Design Capture camera clip',d:"It clamps onto your backpack strap and holds your camera there, so your hands are free and it's ready when you want it.",good:'Hiking and snowy trail days',alt:'Fall color and misty mountains near Index, Washington'},
+ {id:'shell',l:'Camera cover',t:'Peak Design Shell',q:'Peak Design Shell camera cover',d:"A stretchy, form-fitting cover that protects my camera when it's stored in my bag. It helps keep out rain, snow and dust, and it works with the Capture Clip too.",good:'Rainy PNW days and tossing your camera in a bag',alt:'Cassidy sitting at a coastal overlook in winter'},
+ {id:'osprey',l:'Backpack',t:'Osprey backpacking backpack',q:'Osprey backpacking backpack women',d:"My backpacking pack, and it carries my camera gear too. One bag for layers, snacks and everything on this list I need that day.",good:'Backpacking trips and long hikes with a camera',alt:'Cassidy looking out over the mountains at sunset'},
 ];
 const gl=p=>p.url||(amzTag?`https://www.amazon.com/s?k=${encodeURIComponent(p.q)}&tag=${amzTag}`:amz);
 document.getElementById('cam-quick').innerHTML=gear.map(p=>`<li><span>${esc(p.l)}</span><a href="${esc(gl(p))}" rel="sponsored noopener">${esc(p.t)}</a></li>`).join('');
