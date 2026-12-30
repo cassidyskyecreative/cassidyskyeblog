@@ -33,10 +33,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 nav{display:flex;gap:4px;overflow-x:auto}
 nav a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:999px;white-space:nowrap}
 nav a.cur{background:var(--sand)}
+@media(max-width:600px){header .wrap{flex-wrap:wrap;height:auto;gap:0;padding-top:8px;padding-bottom:8px}nav{width:100%;justify-content:space-between}nav a{font-size:14px;padding:8px 10px}}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#home">Cassidy Skye</a>
   <nav>
+    <a href="#shop" data-v="shop">Shop</a>
     <a href="#top-stays-2026" data-v="top-stays-2026">Top stays</a>
     <a href="#about" data-v="about">About</a>
     <a href="#work-with-me" data-v="work-with-me">Work with me</a>
@@ -131,11 +133,26 @@ nav a.cur{background:var(--sand)}
 <div class="pack"><div class="wrap">
   <h2>My travel essentials</h2>
   <p>The little things that make every stay better. These are affiliate links, so I may earn a small commission if you buy.</p>
-  <ul id="pack"></ul>
+  <ul class="packlist"></ul>
 </div></div>
 </section>
 
 <!-- ABOUT -->
+<section class="view" id="v-shop">
+<style>
+.shop{background:var(--sand);padding:56px 0 72px;min-height:60vh}
+.shop h1{font-size:clamp(40px,6vw,60px);margin-bottom:14px}
+.shop .wrap>p{font-size:18px;max-width:36em;margin:0}
+.shop li{padding:22px 24px}
+.shop li b{font-size:18px}
+</style>
+<div class="pack shop"><div class="wrap">
+  <h1>Shop my travel essentials</h1>
+  <p>Everything I pack, wear and use on the road, all in one place. These are affiliate links, so I may earn a small commission at no extra cost to you. <a href="#disclosure" style="color:inherit;font-weight:400;font-size:inherit">Full disclosure</a></p>
+  <ul class="packlist"></ul>
+</div></div>
+</section>
+
 <section class="view" id="v-about">
 <style>
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center;padding:64px 0}
@@ -269,8 +286,8 @@ document.getElementById('stays').innerHTML=stays.map((s,i)=>`<article class="sta
 document.getElementById('jump').innerHTML=stays.map((s,i)=>`<a href="#top-stays-2026" data-j="${s.id}">${i+1}. ${esc(s.name.split(' by ')[0])}</a>`).join('');
 document.getElementById('cards').innerHTML=stays.map(s=>`<a class="card" href="#top-stays-2026" data-j="${s.id}"><img src="img/${s.id}.jpg" alt="" loading="lazy" width="960" height="1200"><h3>${esc(s.name)}</h3><p>${esc(s.where)} · ${esc(s.when)}</p></a>`).join('');
 document.getElementById('mosaic').innerHTML=['kootenay','ananea','apex','fourseasons','cedarsalt','chinzanso'].map(k=>`<img src="img/${k}.jpg" alt="" width="960" height="1200">`).join('');
-document.getElementById('pack').innerHTML=pack.map(p=>`<li><b>${esc(p.t)}</b>${esc(p.d)}<br>${p.link?`<a href="${esc(p.link)}" rel="sponsored noopener">Shop on ${esc(p.via)}</a>`:`<span style="color:var(--soft);font-size:14px">${esc(p.via)} link coming soon</span>`}</li>`).join('');
-const views=['home','top-stays-2026','about','work-with-me','disclosure'];
+document.querySelectorAll('.packlist').forEach(u=>u.innerHTML=pack.map(p=>`<li><b>${esc(p.t)}</b>${esc(p.d)}<br>${p.link?`<a href="${esc(p.link)}" rel="sponsored noopener">Shop on ${esc(p.via)}</a>`:`<span style="color:var(--soft);font-size:14px">${esc(p.via)} link coming soon</span>`}</li>`).join(''));
+const views=['home','shop','top-stays-2026','about','work-with-me','disclosure'];
 let pending=null;
 function show(){
  const h=location.hash.slice(1); const v=views.includes(h)?h:'home';
