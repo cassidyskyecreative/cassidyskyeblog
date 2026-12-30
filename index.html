@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cassidy Skye travel blog</title>
+<meta name="claude:search" content="A travel blog website for a Pacific Northwest travel creator, with a full-width lake photo on the home page, a long post of her top hotel, cabin and cruise stays of the year with photo grids and booking buttons, plus about, work-with-me pages with a contact form, and a disclosure page. Looks like a polished travel magazine site in soft sage, blush and dusty rose.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1d1b);--ink:light-dark(#2a2a28,#ecebe7);--soft:light-dark(#6f716c,#a9aca5);--lake:light-dark(#dfe7de,#26302a);--sand:light-dark(#f6e6e3,#2c2425);--coral:#c27b83;--line:light-dark(#e7e3df,#353a36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn[aria-disabled=true]{background:var(--line);color:var(--soft);cursor:default}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-family:"Pinyon Script",cursive;font-size:32px;text-decoration:none;color:#000}
+:root[data-theme=dark] .logo{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{color:#fff}}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:999px;white-space:nowrap}
+nav a.cur{background:var(--sand)}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#home">Cassidy Skye</a>
+  <nav>
+    <a href="#top-stays-2026" data-v="top-stays-2026">Top stays</a>
+    <a href="#about" data-v="about">About</a>
+    <a href="#work-with-me" data-v="work-with-me">Work with me</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+<style>
+.hero{position:relative;background:var(--lake);color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1 i{color:var(--coral)}
+.hero p{font-size:18px;opacity:.9;max-width:30em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero img{border-radius:6px;width:100%;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:28px}.hero img{order:-1}}
+.feat{background:var(--sand);padding:64px 0}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.feat h2{font-size:clamp(32px,4vw,46px);margin:8px 0 14px}
+.kicker{color:var(--coral);font-weight:700;font-size:14px}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mosaic img{aspect-ratio:4/5;object-fit:cover;width:100%}
+@media(max-width:760px){.feat .wrap{grid-template-columns:1fr}}
+.cards{padding:64px 0}
+.cards h2{font-size:34px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+.card{text-decoration:none}
+.card img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:4px}
+.card h3{font-size:21px;margin:12px 0 2px}
+.card p{margin:0;color:var(--soft);font-size:14px}
+</style>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>onto my next adventure, <i>come with me</i></h1>
+    <p>I'm Cassidy, a PNW travel creator. This is where I keep the hotels, cabins and cruises I've actually stayed at, with everything you need to book them yourself.</p>
+    <div class="ctas"><a class="btn" href="#top-stays-2026">My top stays of 2026</a><a class="btn ghost" href="#about">About me</a></div>
+  </div>
+  <img src="img/hero.jpg" alt="Cassidy sitting on a wood-fired hot tub on a dock above a blue mountain lake" width="1200" height="1500">
+</div></div>
+<div class="feat"><div class="wrap">
+  <div class="mosaic" id="mosaic"></div>
+  <div>
+    <div class="kicker">New post</div>
+    <h2>My top stays of 2026</h2>
+    <p>From a lakeside cabin in BC to a sunset pool in the Algarve, a cruise through the Norwegian fjords and a Christmas stay at the Four Seasons in Seattle. Here's every place I loved this year.</p>
+    <a class="btn" href="#top-stays-2026">Read the list</a>
+  </div>
+</div></div>
+<div class="cards"><div class="wrap">
+  <h2>Where I stayed</h2>
+  <div class="grid" id="cards"></div>
+</div></div>
+</section>
+
+<!-- POST -->
+<section class="view" id="v-top-stays-2026">
+<style>
+.post-head{background:var(--lake);color:var(--ink);padding:56px 0 48px}
+.post-head h1{font-size:clamp(40px,6vw,62px);max-width:14em}
+.post-head p{max-width:38em;opacity:.9;font-size:18px}
+.disc{font-size:14px;color:var(--soft);border-left:3px solid var(--coral);padding:4px 0 4px 14px;margin:28px 0 0}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:16px 0;border-bottom:1px solid var(--line)}
+.jump a{flex:none;font-size:14px;text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px}
+.stay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;padding:56px 0;border-bottom:1px solid var(--line)}
+.stay:nth-child(even) .pic{order:2}
+.stay img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.stay .n{font-family:"Playfair Display",serif;font-size:56px;color:var(--coral);line-height:1}
+.stay h2{font-size:clamp(30px,3.6vw,42px);margin:6px 0 4px}
+.meta{color:var(--soft);font-size:15px;margin:0 0 16px}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--sand);padding:3px 10px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.stay .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media(max-width:760px){.stay{grid-template-columns:1fr;gap:20px;padding:36px 0}.stay:nth-child(even) .pic{order:0}}
+.draft{font-size:13px;color:var(--soft);margin-top:12px}
+.pack{background:var(--sand);padding:56px 0}
+.pack h2{font-size:36px;margin-bottom:10px}
+.pack ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:0;list-style:none;margin:20px 0 0}
+.pack li{background:var(--bg);padding:16px 18px;border-radius:6px}
+.pack li b{display:block}
+.pack li a{font-size:14px;color:var(--coral);font-weight:700}
+</style>
+<div class="post-head"><div class="wrap">
+  <h1>My top stays of 2026</h1>
+  <p>Cabins with saunas, a sunset pool in Portugal, a ship through the fjords and a few cozy holiday nights at home in Seattle. These are the places I'd book again tomorrow.</p>
+  <p class="disc">Some links on this page are affiliate links. If you book through them I may earn a small commission at no extra cost to you. Stays marked "hosted" or "partnership" were provided in collaboration with the property. <a href="#disclosure">Full disclosure</a></p>
+</div></div>
+<div class="wrap">
+  <div class="jump" id="jump"></div>
+  <div id="stays"></div>
+  <p class="draft">Draft copy for Cassidy to edit before launch. Hotel buttons are Expedia affiliate links; cabins and Airbnbs go to my Airbnb creator page.</p>
+</div>
+<div class="pack"><div class="wrap">
+  <h2>What I pack for a hotel stay</h2>
+  <p>The little things that make every stay better. Links go to my shops.</p>
+  <ul id="pack"></ul>
+</div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center;padding:64px 0}
+.split img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.split h1{font-size:clamp(38px,5vw,54px);margin-bottom:18px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin:26px 0}
+.facts b{display:block;font-family:"Playfair Display",serif;font-size:36px;font-weight:500;color:var(--coral)}
+.facts span{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.split{grid-template-columns:1fr;padding:32px 0}}
+</style>
+<div class="wrap split">
+  <img src="img/about.jpg" alt="Cassidy sitting above an alpine lake with Mount Rainier at sunset" width="880" height="1100">
+  <div>
+    <h1>Hi, I'm Cassidy</h1>
+    <p>Alaska born and raised (Anchorage, with summers fishing in Soldotna), and now living in Kirkland, Washington. I share travel, luxury hotel stays, cabins and cruises, mostly around the Pacific Northwest, plus wherever the next trip takes me.</p>
+    <p>Everything on this site is somewhere I've actually stayed. I'll always tell you when a stay was hosted or part of a partnership.</p>
+    <div class="facts"><div><b>48K</b><span>Instagram followers</span></div></div>
+    <a class="btn" href="https://instagram.com/cassidyskyex">Follow @cassidyskyex</a>
+  </div>
+</div>
+</section>
+
+<!-- WORK -->
+<section class="view" id="v-work-with-me">
+<style>
+.work{background:var(--lake);color:var(--ink);padding:72px 0}
+.work h1{font-size:clamp(38px,5vw,56px);max-width:13em}
+.work p{max-width:36em;opacity:.92}
+.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:30px 0}
+.offer div{background:var(--bg);border-radius:6px;padding:20px}
+.offer b{display:block;font-family:"Playfair Display",serif;font-size:22px;font-weight:500;margin-bottom:6px}
+.mail{font-size:20px;font-weight:700}
+.form{background:var(--bg);border-radius:8px;padding:28px;margin-top:36px;max-width:760px}
+.form h2{font-size:32px;margin-bottom:6px}.form p{margin:0 0 18px;color:var(--soft)}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fg .full{grid-column:1/-1}
+.form label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;font:16px Manrope,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:46px}
+.form textarea{min-height:140px;resize:vertical}
+.form button{margin-top:18px}
+.sent{display:none;margin-top:14px;font-weight:700}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+</style>
+<div class="work"><div class="wrap">
+  <h1>Let's make something beautiful together</h1>
+  <p>I partner with hotels, cabins, cruise lines and travel brands on photo and Reel content that shows a stay the way it really feels.</p>
+  <div class="offer">
+    <div><b>Hosted stays</b>Photo and video content of your property, posted to Instagram and featured here on the blog.</div>
+    <div><b>Instagram Reels</b>Cinematic, short-form travel content for my audience.</div>
+    <div><b>Photo licensing</b>Non-exclusive licenses for my photos and footage.</div>
+    <div><b>UGC &amp; brand content</b>Photos and short videos made for your own channels, ads and website.</div>
+  </div>
+  <p>For partnerships, contact my manager Kianna at SmallScreen:</p>
+  <p class="mail"><a href="mailto:kianna@smallscreenmarketing.com">kianna@smallscreenmarketing.com</a></p>
+  <form class="form" id="contact" action="https://formsubmit.co/hello@bycassidyskye.com" method="POST">
+    <h2>Or send me a message</h2>
+    <p>Tell me a little about your brand or property and I'll get back to you.</p>
+    <input type="hidden" name="_subject" value="New collab inquiry from the blog">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <div class="fg">
+      <div><label for="c-name">Your name</label><input id="c-name" name="name" required autocomplete="name"></div>
+      <div><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
+      <div><label for="c-brand">Brand or property</label><input id="c-brand" name="brand"></div>
+      <div><label for="c-type">What are you thinking?</label>
+        <select id="c-type" name="collab_type"><option>Hosted stay</option><option>Instagram Reels</option><option>Photo licensing</option><option>UGC &amp; brand content</option><option>Something else</option></select></div>
+      <div class="full"><label for="c-dates">Dates or timeline</label><input id="c-dates" name="timeline" placeholder="e.g. spring 2027"></div>
+      <div class="full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+    </div>
+    <button class="btn" type="submit">Send message</button>
+    <p class="sent" id="c-sent">This form will send to hello@bycassidyskye.com once the site is live on your domain.</p>
+  </form>
+</div></div>
+</section>
+
+<!-- DISCLOSURE -->
+<section class="view" id="v-disclosure">
+<style>.legal{max-width:720px;padding:56px 20px}.legal h1{font-size:44px;margin-bottom:20px}</style>
+<div class="wrap legal">
+  <h1>Disclosure</h1>
+  <p>Some links on this site are affiliate links, including links to Expedia, Airbnb, Amazon, ShopMy, REI and Holafly. If you book or buy through one of them, I may earn a small commission at no extra cost to you.</p>
+  <p>Some stays were hosted or part of a paid or gifted partnership with the property. Those stays are labelled "hosted" or "partnership" wherever they appear.</p>
+  <p>As an Amazon Associate I earn from qualifying purchases.</p>
+</div>
+</section>
+</main>
+
+<style>
+footer{background:var(--sand);color:var(--ink);padding:40px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{margin-right:16px}
+</style>
+<footer><div class="wrap">
+  <div>© 2026 Cassidy Skye Creative LLC</div>
+  <div><a href="https://instagram.com/cassidyskyex">Instagram</a><a href="https://tiktok.com/@cassidyskyex">TikTok</a><a href="#disclosure">Disclosure</a></div>
+</div></footer>
+
+<script>
+{
+const AIRBNB='https://creators.withairbnb.com/mypage/cassidyskye';
+// link: paste the affiliate link for each stay here
+const stays=[
+ {id:'kootenay',name:'The Kootenay Lake House',where:'Nakusp, Upper Arrow Lake, British Columbia',when:'Sep 2026',kind:'Cabin',tag:'',links:[['Book this cabin','https://kootenayretreats.com/?via=cassidyskyex']],text:'A little red cabin right on Upper Arrow Lake, with a barrel sauna on the deck and a wood-fired hot tub on the dock. Sauna, hot tub, repeat, with the mountains right in front of you the whole time.'},
+ {id:'ananea',name:'Ananea Castelo Suites',where:'Algarve, Portugal',when:'Aug 2026',kind:'Hotel',tag:'Partnership',links:[['Check availability','https://expedia.com/affiliate/vuExHg0']],text:'Golden hour at this pool is unreal. The whole hotel glows orange and reflects in the water, and the old trees and white chimneys around it make it feel like classic Algarve.'},
+ {id:'apex',name:'Celebrity Apex',where:'Norwegian fjords',when:'Aug 2026',kind:'Cruise',tag:'Partnership',links:[['Browse cruises on Expedia','https://expedia.com/affiliate/jwmzBnH']],text:'Waking up somewhere new every day, sunsets on deck and that purple sky over the wake. If you have ever wanted to see the fjords, doing it by ship is such an easy way to do it.'},
+ {id:'fourseasons',name:'Four Seasons Hotel Seattle',where:'Seattle, Washington',when:'Dec 2026',kind:'Hotel',tag:'Hosted',links:[['Check availability','https://expedia.com/affiliate/pUpoWSd']],text:'The coziest holiday staycation, right by Pike Place Market. Giant Christmas trees in the lobby and breakfast with a view of the Great Wheel and Elliott Bay.'},
+ {id:'cedarsalt',name:'Cedar & Salt Estate by Dreamscape',where:'Port Angeles, Washington',when:'Sep 2026',kind:'Vacation home',tag:'Partnership',links:[['See my Airbnb picks',AIRBNB]],text:'A home on the bluff with a gazebo and fire table, a hot tub that looks out over the water and sunsets over the Strait from the deck. A perfect base for the Olympic Peninsula.'},
+ {id:'chaletgrace',name:'Chalet Grace at Suncadia',where:'Suncadia, Washington',when:'Nov 2026',kind:'Vacation home',tag:'Hosted',links:[['See my Airbnb picks',AIRBNB]],text:'Girls trip goals: a covered balcony with a fire table in the fog, a cedar hot tub, a home gym and a gorgeous kitchen. Big enough for the whole group.'},
+ {id:'index',name:'Index Cabins',where:'Index, Washington',when:'Aug 2026',kind:'Cabin',tag:'Partnership',links:[['See my Airbnb picks',AIRBNB]],text:'The dreamiest black A-frames in the woods, with a hot tub and fire pit outside and fall leaves everywhere.'},
+ {id:'kauai',name:'Koloa Landing & Outrigger Kauai Beach Resort',where:'Kauai, Hawaii',when:'Apr 2026',kind:'Resorts',tag:'Partnership',links:[['Koloa Landing','https://expedia.com/affiliate/gKDBlaj'],['Outrigger Kauai','https://expedia.com/affiliate/ndxKqkp']],text:'Lush gardens, waterfall pools and palm trees everywhere. Pure Kauai.'},
+ {id:'jackson',name:'The Cloudveil & Mountain Modern Motel',where:'Jackson Hole, Wyoming',when:'Mar 2026',kind:'Hotel & motel',tag:'Partnership',links:[['The Cloudveil','https://expedia.com/affiliate/aFmquyW'],['Mountain Modern','https://expedia.com/affiliate/SbfMhpW']],text:'Right in town with the ski hill in view, a stone fireplace lounge, fire pits at night and the Tetons a short drive away.'},
+ {id:'chinzanso',name:'Hotel Chinzanso Tokyo',where:'Tokyo, Japan',when:'Dec 2025',kind:'Hotel',tag:'Partnership',links:[['Check availability','https://expedia.com/affiliate/2sgfnpb']],text:'A hotel inside a huge Japanese garden in the middle of Tokyo, with red bridges, a pagoda and fall colors. It honestly does not feel like you are in the city.'},
+ {id:'skytree',name:'Skytree Loft House',where:'Sumida, Tokyo, Japan',when:'Dec 2025 – Jan 2026',kind:'Airbnb',tag:'Partnership',links:[['See my Airbnb picks',AIRBNB]],text:'A traditional-style loft with tatami rooms, paper lanterns and a little kitchen. The best way to spend the end of the year in Tokyo.'},
+];
+// paste ShopMy / Amazon / REI / Holafly links here
+const pack=[
+ {t:'My travel style',d:'Swimsuits, cozy layers and everything I pack.',link:'https://shopmy.us/shop/cassidyskyex',via:'ShopMy'},
+ {t:'Amazon travel favorites',d:'The little things that make every stay easier.',link:'https://www.amazon.com/shop/cassskye',via:'Amazon'},
+ {t:'Holafly travel eSIM',d:'Data the second you land abroad. Use code CASSIDYSKYEX for 5% off.',link:'',via:'Holafly'},
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b=(link,label)=>link?`<a class="btn" href="${esc(link)}" rel="sponsored noopener">${esc(label)}</a>`:`<span class="btn" aria-disabled="true">Link coming soon</span>`;
+document.getElementById('stays').innerHTML=stays.map((s,i)=>`<article class="stay" id="${s.id}">
+ <div class="pic"><img src="img/${s.id}.jpg" alt="Photos from ${esc(s.name)}" loading="lazy" width="960" height="1200"></div>
+ <div><div class="n">${i+1}</div><h2>${esc(s.name)}</h2>
+ <p class="meta">${esc(s.where)} · ${esc(s.when)} · ${esc(s.kind)}${s.tag?`<span class="tag">${esc(s.tag)}</span>`:''}</p>
+ <p>${esc(s.text)}</p><div class="acts">${s.links.map(([l,u])=>b(u,l)).join('')}</div></div></article>`).join('');
+document.getElementById('jump').innerHTML=stays.map((s,i)=>`<a href="#top-stays-2026" data-j="${s.id}">${i+1}. ${esc(s.name.split(' by ')[0])}</a>`).join('');
+document.getElementById('cards').innerHTML=stays.map(s=>`<a class="card" href="#top-stays-2026" data-j="${s.id}"><img src="img/${s.id}.jpg" alt="" loading="lazy" width="960" height="1200"><h3>${esc(s.name)}</h3><p>${esc(s.where)} · ${esc(s.when)}</p></a>`).join('');
+document.getElementById('mosaic').innerHTML=['kootenay','ananea','apex','fourseasons','cedarsalt','chinzanso'].map(k=>`<img src="img/${k}.jpg" alt="" width="960" height="1200">`).join('');
+document.getElementById('pack').innerHTML=pack.map(p=>`<li><b>${esc(p.t)}</b>${esc(p.d)}<br>${p.link?`<a href="${esc(p.link)}" rel="sponsored noopener">Shop on ${esc(p.via)}</a>`:`<span style="color:var(--soft);font-size:14px">${esc(p.via)} link coming soon</span>`}</li>`).join('');
+const views=['home','top-stays-2026','about','work-with-me','disclosure'];
+let pending=null;
+function show(){
+ const h=location.hash.slice(1); const v=views.includes(h)?h:'home';
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.dataset.v===v));
+ if(pending){const t=document.getElementById(pending);pending=null;if(t){t.scrollIntoView();return}}
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-j]');if(!a)return;pending=a.dataset.j;if(location.hash==='#top-stays-2026'){e.preventDefault();show()}});
+addEventListener('hashchange',show);show();
+const f=document.getElementById('contact');
+f.addEventListener('submit',e=>{if(/claude|usercontent/.test(location.hostname)){e.preventDefault();document.getElementById('c-sent').style.display='block'}});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
