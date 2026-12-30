@@ -78,7 +78,7 @@ nav a.cur{background:var(--sand)}
     <p>I'm Cassidy, a PNW travel creator. This is where I keep the hotels, cabins and cruises I've actually stayed at, with everything you need to book them yourself.</p>
     <div class="ctas"><a class="btn" href="#top-stays-2026">My top stays of 2026</a><a class="btn ghost" href="#about">About me</a></div>
   </div>
-  <img src="img/hero.jpg" alt="Cassidy sitting on a wood-fired hot tub on a dock above a blue mountain lake" width="1200" height="1500">
+  <img src="img/w/hero-1200.webp" srcset="img/w/hero-800.webp 800w, img/w/hero-1200.webp 1200w" sizes="(max-width:800px) 92vw, 560px" fetchpriority="high" alt="Cassidy sitting on a wood-fired hot tub on a dock above a blue mountain lake" width="1200" height="1500">
 </div></div>
 <div class="feat"><div class="wrap">
   <div class="mosaic" id="mosaic"></div>
@@ -189,7 +189,7 @@ nav a.cur{background:var(--sand)}
 @media(max-width:760px){.split{grid-template-columns:1fr;padding:32px 0}}
 </style>
 <div class="wrap split">
-  <img src="img/about.jpg" alt="Cassidy sitting above an alpine lake with Mount Rainier at sunset" width="880" height="1100">
+  <img src="img/w/about-880.webp" srcset="img/w/about-480.webp 480w, img/w/about-720.webp 720w, img/w/about-880.webp 880w" sizes="(max-width:800px) 92vw, 460px" loading="lazy" alt="Cassidy sitting above an alpine lake with Mount Rainier at sunset" width="880" height="1100">
   <div>
     <h1>Hi, I'm Cassidy</h1>
     <p>Alaska born and raised (Anchorage, with summers fishing in Soldotna), and now living in Kirkland, Washington. I share travel, luxury hotel stays, cabins and cruises, mostly around the Pacific Northwest, plus wherever the next trip takes me.</p>
@@ -305,16 +305,20 @@ const pack=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(link,label)=>link?`<a class="btn" href="${esc(link)}" rel="sponsored noopener">${esc(label)}</a>`:`<span class="btn" aria-disabled="true">Link coming soon</span>`;
+// Photos are small WebP copies in img/w (made by tools/webp.py). Browsers keep them for a year,
+// so when a photo is replaced, add its name here with a new number, like {'shop-luggex':2}.
+const pv={};
+const ph=(n,sizes='(max-width:760px) 60vw, 560px')=>{const v=pv[n]?`?v=${pv[n]}`:'',u=w=>`img/w/${n}-${w}.webp${v}`;return `src="${u(960)}" srcset="${u(480)} 480w, ${u(720)} 720w, ${u(960)} 960w" sizes="${sizes}"`;};
 document.getElementById('stays').innerHTML=stays.map((s,i)=>`<article class="stay" id="${s.id}">
- <div class="pic"><img src="img/${s.id}.jpg" alt="Photos from ${esc(s.name)}" loading="lazy" width="960" height="1200"></div>
+ <div class="pic"><img ${ph(s.id)} alt="Photos from ${esc(s.name)}" loading="lazy" width="960" height="1200"></div>
  <div><div class="n">${i+1}</div><h2>${esc(s.name)}</h2>
  <p class="meta">${esc(s.where)} · ${esc(s.when)} · ${esc(s.kind)}${s.tag?`<span class="tag">${esc(s.tag)}</span>`:''}</p>
  <p>${esc(s.text)}</p><div class="acts">${s.links.map(([l,u])=>b(u,l)).join('')}</div></div></article>`).join('');
 document.getElementById('jump').innerHTML=stays.map((s,i)=>`<a href="#top-stays-2026" data-j="${s.id}">${i+1}. ${esc(s.name.split(' by ')[0])}</a>`).join('');
-document.getElementById('cards').innerHTML=stays.map(s=>`<a class="card" href="#top-stays-2026" data-j="${s.id}"><img src="img/${s.id}.jpg" alt="" loading="lazy" width="960" height="1200"><h3>${esc(s.name)}</h3><p>${esc(s.where)} · ${esc(s.when)}</p></a>`).join('');
-document.getElementById('mosaic').innerHTML=['kootenay','ananea','apex','fourseasons','cedarsalt','chinzanso'].map(k=>`<img src="img/${k}.jpg" alt="" width="960" height="1200">`).join('');
+document.getElementById('cards').innerHTML=stays.map(s=>`<a class="card" href="#top-stays-2026" data-j="${s.id}"><img ${ph(s.id,'(max-width:600px) 60vw, 360px')} alt="" loading="lazy" width="960" height="1200"><h3>${esc(s.name)}</h3><p>${esc(s.where)} · ${esc(s.when)}</p></a>`).join('');
+document.getElementById('mosaic').innerHTML=['kootenay','ananea','apex','fourseasons','cedarsalt','chinzanso'].map(k=>`<img src="img/w/${k}-480.webp" alt="" loading="lazy" width="960" height="1200">`).join('');
 document.getElementById('shop-list').innerHTML=pack.map(p=>`<article class="stay" id="shop-${p.id}">
- <div class="pic"><img src="img/shop-${p.id}.jpg?v=2" alt="${esc(p.alt)}" loading="lazy" width="960" height="1200"></div>
+ <div class="pic"><img ${ph('shop-'+p.id)} alt="${esc(p.alt)}" loading="lazy" width="960" height="1200"></div>
  <div><span class="kicker">${esc(p.k)}</span><h2>${esc(p.t)}</h2>
  <p class="meta">${esc(p.m)}${p.code?`<span class="tag">Code ${esc(p.code)}</span>`:''}</p>
  <p>${esc(p.d)}</p><div class="acts">${b(p.link,p.btn)}</div></div></article>`).join('');
@@ -349,7 +353,7 @@ const pin=id=>'https://go.shopmy.us/p-'+id;
 const shops=p=>p.shops||[['Shop my Amazon',amz]];
 document.getElementById('cam-quick').innerHTML=[...gear.flatMap(p=>p.id==='powershot'?[[p.l,'Canon Powershot G7 X Mark III',p.shops[0][1]],[p.l,'Canon Powershot V1',p.shops[1][1]]]:[[p.l,p.t,shops(p)[0][1]]]),...extra.map(e=>[e[0],e[1],pin(e[3])])].map(([l,t,u])=>`<li><span>${esc(l)}</span><a href="${esc(u)}" rel="sponsored noopener">${esc(t)}</a></li>`).join('');
 document.getElementById('cam-list').innerHTML=gear.map(p=>`<article class="stay" id="cam-${p.id}">
- <div class="pic"><img src="img/cam-${p.id}.jpg?v=3" alt="${esc(p.alt)}" loading="lazy" width="960" height="1200"></div>
+ <div class="pic"><img ${ph('cam-'+p.id)} alt="${esc(p.alt)}" loading="lazy" width="960" height="1200"></div>
  <div><span class="kicker">${esc(p.l)}</span><h2>${esc(p.t)}</h2><p>${esc(p.d)}</p><p class="meta"><b>Great for:</b> ${esc(p.good)}</p>
  <div class="acts">${shops(p).map(([l,u])=>b(u,l)).join('')}</div></div></article>`).join('');
 document.getElementById('cam-extra').innerHTML=extra.map(([l,t,d,id])=>`<li><b>${esc(t)}</b>${esc(d)}<br><a href="${pin(id)}" rel="sponsored noopener">Shop now</a></li>`).join('');
