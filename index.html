@@ -339,7 +339,7 @@ const extra=[
 ];
 const pin=id=>'https://go.shopmy.us/p-'+id;
 const shops=p=>p.shops||[['Shop my Amazon',amz]];
-document.getElementById('cam-quick').innerHTML=[...gear.map(p=>[p.l,p.t,shops(p)[0][1]]),...extra.map(e=>[e[0],e[1],pin(e[3])])].map(([l,t,u])=>`<li><span>${esc(l)}</span><a href="${esc(u)}" rel="sponsored noopener">${esc(t)}</a></li>`).join('');
+document.getElementById('cam-quick').innerHTML=[...gear.flatMap(p=>p.id==='powershot'?[[p.l,'Canon Powershot G7 X Mark III',p.shops[0][1]],[p.l,'Canon Powershot V1',p.shops[1][1]]]:[[p.l,p.t,shops(p)[0][1]]]),...extra.map(e=>[e[0],e[1],pin(e[3])])].map(([l,t,u])=>`<li><span>${esc(l)}</span><a href="${esc(u)}" rel="sponsored noopener">${esc(t)}</a></li>`).join('');
 document.getElementById('cam-list').innerHTML=gear.map(p=>`<article class="stay" id="cam-${p.id}">
  <div class="pic"><img src="img/cam-${p.id}.jpg?v=3" alt="${esc(p.alt)}" loading="lazy" width="960" height="1200"></div>
  <div><span class="kicker">${esc(p.l)}</span><h2>${esc(p.t)}</h2><p>${esc(p.d)}</p><p class="meta"><b>Great for:</b> ${esc(p.good)}</p>
