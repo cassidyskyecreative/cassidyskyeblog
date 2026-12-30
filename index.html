@@ -127,7 +127,6 @@ nav a.cur{background:var(--sand)}
 <div class="wrap">
   <div class="jump" id="jump"></div>
   <div id="stays"></div>
-  <p class="draft">Draft copy for Cassidy to edit before launch. Hotel buttons are Expedia affiliate links; cabins and Airbnbs go to my Airbnb creator page.</p>
 </div>
 <div class="pack"><div class="wrap">
   <h2>What I pack for a hotel stay</h2>
@@ -217,7 +216,7 @@ nav a.cur{background:var(--sand)}
 <style>.legal{max-width:720px;padding:56px 20px}.legal h1{font-size:44px;margin-bottom:20px}</style>
 <div class="wrap legal">
   <h1>Disclosure</h1>
-  <p>Some links on this site are affiliate links, including links to Expedia, Airbnb, Amazon, ShopMy, REI and Holafly. If you book or buy through one of them, I may earn a small commission at no extra cost to you.</p>
+  <p>Some links on this site are affiliate links, including links to Expedia, Airbnb, Amazon, ShopMy and REI. If you book or buy through one of them, I may earn a small commission at no extra cost to you.</p>
   <p>Some stays were hosted or part of a paid or gifted partnership with the property. Those stays are labelled "hosted" or "partnership" wherever they appear.</p>
   <p>As an Amazon Associate I earn from qualifying purchases.</p>
 </div>
@@ -255,7 +254,6 @@ const stays=[
 const pack=[
  {t:'My travel style',d:'Swimsuits, cozy layers and everything I pack.',link:'https://shopmy.us/shop/cassidyskyex',via:'ShopMy'},
  {t:'Amazon travel favorites',d:'The little things that make every stay easier.',link:'https://www.amazon.com/shop/cassskye',via:'Amazon'},
- {t:'Holafly travel eSIM',d:'Data the second you land abroad. Use code CASSIDYSKYEX for 5% off.',link:'',via:'Holafly'},
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(link,label)=>link?`<a class="btn" href="${esc(link)}" rel="sponsored noopener">${esc(label)}</a>`:`<span class="btn" aria-disabled="true">Link coming soon</span>`;
